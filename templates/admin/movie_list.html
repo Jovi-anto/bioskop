@@ -1,0 +1,39 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div style="margin-top: 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Manajemen Film</h2>
+        <a href="{{ url_for('add_movie') }}" class="btn-primary" style="background-color: green;">+ Tambah Film</a>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Judul</th>
+                <th>Genre</th>
+                <th>Durasi</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for movie in movies %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ movie.title }}</td>
+                <td>{{ movie.genre }}</td>
+                <td>{{ movie.duration }} Menit</td>
+                <td>
+                    <a href="{{ url_for('edit_movie', id=movie.id) }}" class="btn-small edit">Edit</a>
+                    
+                    <form action="{{ url_for('delete_movie', id=movie.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin hapus film ini?');">
+                        <button type="submit" class="btn-small delete">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

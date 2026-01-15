@@ -1,0 +1,52 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 30px auto; background: #222; padding: 30px; border-radius: 10px;">
+    <h2 style="text-align: center; margin-bottom: 20px;">{{ title }}</h2>
+    
+    <form method="POST">
+        
+        <div class="form-group">
+            <label>Pilih Film</label>
+            <select name="movie_id" required style="width: 100%; padding: 10px; background: #333; color: white; border: 1px solid #555; border-radius: 5px;">
+                <option value="">-- Pilih Film --</option>
+                {% for movie in movies %}
+                    <option value="{{ movie.id }}" 
+                        {% if showtime and showtime.movie_id == movie.id %} selected {% endif %}>
+                        {{ movie.title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Pilih Studio</label>
+            <select name="studio_id" required style="width: 100%; padding: 10px; background: #333; color: white; border: 1px solid #555; border-radius: 5px;">
+                <option value="">-- Pilih Studio --</option>
+                {% for studio in studios %}
+                    <option value="{{ studio.id }}" 
+                        {% if showtime and showtime.studio_id == studio.id %} selected {% endif %}>
+                        {{ studio.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Waktu Mulai</label>
+            <input type="datetime-local" name="start_time" 
+                   value="{{ showtime.start_time.strftime('%Y-%m-%dT%H:%M') if showtime else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Harga Tiket (Rp)</label>
+            <input type="number" name="ticket_price" value="{{ showtime.ticket_price if showtime else '' }}" required>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right;">
+            <a href="{{ url_for('admin_showtimes') }}" class="btn-small" style="background: gray;">Batal</a>
+            <button type="submit" class="btn-primary">Simpan</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

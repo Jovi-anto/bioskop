@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="booking-container">
+    <h2>Pilih Kursi</h2>
+    <p>{{ showtime.movie.title }} - {{ showtime.studio.name }} - {{ showtime.start_time.strftime('%H:%M') }}</p>
+    
+    <div class="screen">LAYAR BIOSKOP</div>
+
+    <form action="{{ url_for('booking', showtime_id=showtime.id) }}" method="POST" id="bookingForm">
+        <div class="seat-layout">
+            {% for row in rows %}
+                <div class="seat-row">
+                    {% for col in cols %}
+                        {% set seat_code = row + col|string %}
+                        {% if seat_code in taken_seats %}
+                            <div class="seat taken">{{ seat_code }}</div>
+                        {% else %}
+                            <div class="seat available" onclick="toggleSeat(this, '{{ seat_code }}')">{{ seat_code }}</div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="booking-summary">
+            <p>Kursi dipilih: <span id="selected-seats-display">-</span></p>
+            <p>Total Harga: Rp <span id="total-price">0</span></p>
+            <input type="hidden" name="selected_seats" id="selected_seats_input">
+            <button type="submit" class="btn-confirm" disabled id="btn-submit">Konfirmasi Booking</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    let selectedSeats = [];
+    const pricePerTicket = {{ showtime.ticket_price }};
+
+    function toggleSeat(element, seatCode) {
+        if (element.classList.contains('selected')) {
+            element.classList.remove('selected');
+            selectedSeats = selectedSeats.filter(s => s !== seatCode);
+        } else {
+            element.classList.add('selected');
+            selectedSeats.push(seatCode);
+        }
+        updateSummary();
+    }
+
+    function updateSummary() {
+        document.getElementById('selected-seats-display').innerText = selectedSeats.length > 0 ? selectedSeats.join(', ') : '-';
+        document.getElementById('selected_seats_input').value = selectedSeats.join(',');
+        document.getElementById('total-price').innerText = (selectedSeats.length * pricePerTicket).toLocaleString('id-ID');
+        
+        const btn = document.getElementById('btn-submit');
+        btn.disabled = selectedSeats.length === 0;
+        btn.style.opacity = selectedSeats.length === 0 ? "0.5" : "1";
+    }
+</script>
+{% endblock %}

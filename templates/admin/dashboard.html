@@ -1,0 +1,58 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h1>Dashboard Overview</h1>
+    <p>Selamat datang di Panel Admin Jovi Cinema</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon" style="background: #3498db;">
+            <i class="fas fa-film"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ movie_count }}</h3>
+            <p>Total Film</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon" style="background: #e67e22;">
+            <i class="fas fa-calendar-check"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ showtime_count }}</h3>
+            <p>Jadwal Aktif</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon" style="background: #2ecc71;">
+            <i class="fas fa-ticket-alt"></i>
+        </div>
+        <div class="stat-info">
+            <h3>{{ booking_count }}</h3>
+            <p>Tiket Terjual</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon" style="background: #f1c40f; color: #333;">
+            <i class="fas fa-coins"></i>
+        </div>
+        <div class="stat-info">
+            <h3>Rp {{ "{:,.0f}".format(total_income) }}</h3>
+            <p>Total Pendapatan</p>
+        </div>
+    </div>
+</div>
+
+<div class="recent-section">
+    <h2>Aksi Cepat</h2>
+    <div class="action-buttons">
+        <a href="{{ url_for('add_movie') }}" class="btn-primary">+ Tambah Film Baru</a>
+        <a href="{{ url_for('add_showtime') }}" class="btn-primary" style="background: #e67e22;">+ Buat Jadwal Tayang</a>
+    </div>
+</div>
+{% endblock %}

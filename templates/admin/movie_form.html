@@ -1,0 +1,39 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 30px auto; background: #222; padding: 30px; border-radius: 10px;">
+    <h2 style="text-align: center; margin-bottom: 20px;">{{ title }}</h2>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label>Judul Film</label>
+            <input type="text" name="title" value="{{ movie.title if movie else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Genre</label>
+            <input type="text" name="genre" value="{{ movie.genre if movie else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Durasi (Menit)</label>
+            <input type="number" name="duration" value="{{ movie.duration if movie else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Link Poster (URL Gambar)</label>
+            <input type="text" name="poster_url" value="{{ movie.poster_url if movie else '' }}">
+        </div>
+
+        <div class="form-group">
+            <label>Sinopsis</label>
+            <textarea name="synopsis" rows="4">{{ movie.synopsis if movie else '' }}</textarea>
+        </div>
+
+        <div style="margin-top: 20px; text-align: right;">
+            <a href="{{ url_for('admin_movies') }}" class="btn-small" style="background: gray;">Batal</a>
+            <button type="submit" class="btn-primary">Simpan</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

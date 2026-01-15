@@ -1,0 +1,39 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+<div style="margin-top: 30px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Manajemen Jadwal Tayang</h2>
+        <a href="{{ url_for('add_showtime') }}" class="btn-primary" style="background-color: green;">+ Tambah Jadwal</a>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Judul Film</th>
+                <th>Studio</th>
+                <th>Waktu Tayang</th>
+                <th>Harga Tiket</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for st in showtimes %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ st.movie.title }}</td> <td>{{ st.studio.name }}</td> <td>{{ st.start_time.strftime('%d %b %Y, %H:%M') }}</td>
+                <td>Rp {{ "{:,.0f}".format(st.ticket_price) }}</td>
+                <td>
+                    <a href="{{ url_for('edit_showtime', id=st.id) }}" class="btn-small edit">Edit</a>
+                    
+                    <form action="{{ url_for('delete_showtime', id=st.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus jadwal ini?');">
+                        <button type="submit" class="btn-small delete">Hapus</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

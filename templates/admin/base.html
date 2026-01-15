@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Jovi Cinema</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <div class="admin-container">
+        <nav class="admin-sidebar">
+            <div class="admin-brand">
+                <h3>ADMIN PANEL</h3>
+            </div>
+            <ul class="admin-menu">
+                <li><a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard' }}"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('admin_movies') }}" class="{{ 'active' if 'movies' in request.endpoint }}"><i class="fas fa-film"></i> Data Film</a></li>
+                <li><a href="{{ url_for('admin_showtimes') }}" class="{{ 'active' if 'showtimes' in request.endpoint }}"><i class="fas fa-calendar-alt"></i> Jadwal Tayang</a></li>
+                <li><a href="{{ url_for('admin_bookings') }}" class="{{ 'active' if 'bookings' in request.endpoint }}"><i class="fas fa-ticket-alt"></i> Data Booking</a></li>
+                
+                <li style="margin-top: 30px; border-top: 1px solid #444; padding-top: 10px;">
+                    <a href="{{ url_for('index') }}" target="_blank"><i class="fas fa-external-link-alt"></i> Lihat Website</a>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="admin-content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+</body>
+</html>

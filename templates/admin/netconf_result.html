@@ -1,0 +1,16 @@
+{% extends "base.html" %} 
+{% block content %}
+<div class="container mt-5">
+    <h2>Output Interaksi NETCONF</h2>
+    <p><strong>Server:</strong> {{ ip }}</p>
+    <p><strong>Operasi:</strong> {{ operation }}</p>
+    <hr>
+    
+    <h3>Hasil (Raw XML):</h3>
+    <pre style="background-color: #f8f9fa; padding: 15px; border: 1px solid #dee2e6; overflow-x: auto;">
+{{ output }}
+    </pre>
+    
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Kembali ke Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="detail-poster">
+        <img src="{{ movie.poster_url if movie.poster_url else 'https://placehold.co/300x450?text=No+Poster' }}" alt="{{ movie.title }}">
+    </div>
+    <div class="detail-info">
+        <h1>{{ movie.title }}</h1>
+        <p class="meta">{{ movie.genre }} | {{ movie.duration }} Menit</p>
+        <p class="synopsis">{{ movie.synopsis }}</p>
+        
+        <h3>Jadwal Tayang</h3>
+        <div class="showtime-list">
+            {% for st in showtimes %}
+            <a href="{{ url_for('booking', showtime_id=st.id) }}" class="time-slot">
+                <span class="studio-name">{{ st.studio.name }}</span>
+                <span class="time">{{ st.start_time.strftime('%H:%M') }}</span>
+                <span class="price">Rp {{ "{:,.0f}".format(st.ticket_price) }}</span>
+            </a>
+            {% else %}
+            <p>Belum ada jadwal tersedia.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
